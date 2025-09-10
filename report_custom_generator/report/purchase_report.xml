@@ -1,0 +1,25 @@
+<odoo>
+  <!-- Paperformat: header flush to the top -->
+  <record id="paperformat_a4_no_top_margin" model="report.paperformat">
+    <field name="name">A4 No Top Margin</field>
+    <field name="format">A4</field>
+    <field name="margin_top">3</field>        <!-- no margin at all -->
+    <field name="margin_bottom">3</field>
+    <field name="margin_left">3</field>
+    <field name="margin_right">3</field>
+    <field name="orientation">Portrait</field>
+    <field name="dpi">90</field>
+  </record>
+
+  <!-- Report action -->
+  <record id="action_report_purchase_order_custom" model="ir.actions.report">
+    <field name="name">Purchase Order (CUSTOM)</field>
+    <field name="model">purchase.order</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">report_custom_generator.template_purchase_order_custom</field>
+    <field name="print_report_name">'PO - %s' % (object.name or 'Document')</field>
+    <field name="paperformat_id" ref="report_custom_generator.paperformat_a4_no_top_margin"/>
+    <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>
